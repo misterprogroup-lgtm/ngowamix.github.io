@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="overlay2" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#05070b" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffb647" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+  <image href="reference-layout.png" x="-900" y="-85" width="2150" height="1433" />
+  <rect width="900" height="900" fill="url(#overlay2)" />
+  <rect x="545" y="120" width="230" height="230" rx="24" fill="#ff9418" fill-opacity="0.05" />
+</svg>

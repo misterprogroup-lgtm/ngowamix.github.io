@@ -1,0 +1,9 @@
+{
+  "name": "ngowamix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Démo premium de streaming et téléchargement tradi-moderne ivoirien.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

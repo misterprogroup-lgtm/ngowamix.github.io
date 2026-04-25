@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NGOWAMIX | Streaming tradi-moderne ivoirien</title>
+    <meta
+      name="description"
+      content="NGOWAMIX, la plateforme ivoirienne de streaming tradi-moderne avec écoute gratuite et téléchargements Premium."
+    />
+    <link rel="icon" type="image/jpeg" href="./LOGO/LOGO.JPG" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#/">
+          <img src="./LOGO/LOGO.JPG" alt="Logo NGOWAMIX" class="brand-logo" />
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="#/" data-nav="home">Accueil</a>
+          <a href="#/explorer" data-nav="music">Musiques</a>
+          <a href="#/artists" data-nav="artists">Artistes</a>
+          <a href="#/playlists" data-nav="playlists">Playlists</a>
+          <a href="#/premium" data-nav="premium">Premium</a>
+          <a href="#/about" data-nav="about">À propos</a>
+          <a href="#/contact" data-nav="contact">Contact</a>
+        </nav>
+
+        <form id="header-search-form" class="header-search" role="search">
+          <input
+            id="header-search-input"
+            type="search"
+            name="q"
+            placeholder="Rechercher..."
+            autocomplete="off"
+          />
+          <button class="search-button" type="submit" aria-label="Rechercher">
+            ⌕
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <span id="member-chip" class="member-chip sr-only">Visiteur</span>
+          <a id="shell-login" class="button button-dark" href="#/auth">Se connecter</a>
+          <a id="shell-cta" class="button button-primary" href="#/auth">S'inscrire</a>
+        </div>
+      </header>
+
+      <main id="app" class="app-shell" aria-live="polite"></main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <img src="./LOGO/LOGO.JPG" alt="Logo NGOWAMIX" class="footer-logo" />
+          <div>
+            <strong>NGOWAMIX</strong>
+            <p>
+              Le son tradi-moderne de Côte d'Ivoire, entre héritage, énergie et
+              élégance.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h2>Plateforme</h2>
+            <a href="#/">Accueil</a>
+            <a href="#/explorer">Catalogue</a>
+            <a href="#/premium">Premium</a>
+            <a href="#/dashboard">Mon espace</a>
+          </div>
+          <div>
+            <h2>Entreprise</h2>
+            <a href="#/">À propos</a>
+            <a href="mailto:contact@ngowamix.local">Contact</a>
+            <a href="#/">Conditions d'utilisation</a>
+            <a href="#/">Politique de confidentialité</a>
+          </div>
+          <div>
+            <h2>Communauté</h2>
+            <a href="#/">Instagram</a>
+            <a href="#/">Facebook</a>
+            <a href="#/">TikTok</a>
+            <a href="#/">YouTube</a>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          © <span id="year"></span> NGOWAMIX. Démo de présentation.
+        </p>
+      </footer>
+    </div>
+
+    <section id="sticky-player" class="sticky-player">
+      <div class="player-track">
+        <div class="player-cover" id="player-cover">NM</div>
+        <div class="player-meta">
+          <p id="player-title">Choisissez un morceau</p>
+          <span id="player-artist">Écoute gratuite sur NGOWAMIX</span>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="icon-button icon-button-subtle" type="button" aria-label="Lecture aléatoire">
+            ⤮
+          </button>
+          <button class="icon-button" id="player-prev" type="button" aria-label="Morceau précédent">
+            ◀
+          </button>
+          <button class="icon-button icon-button-primary" id="player-toggle" type="button" aria-label="Lecture / pause">
+            ▶
+          </button>
+          <button class="icon-button" id="player-next" type="button" aria-label="Morceau suivant">
+            ▶▶
+          </button>
+          <button class="icon-button icon-button-subtle" type="button" aria-label="Répéter">
+            ↻
+          </button>
+        </div>
+
+        <div class="player-progress">
+          <span id="player-current">0:00</span>
+          <input id="player-seek" type="range" min="0" max="100" value="0" />
+          <span id="player-duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-extra">
+        <button class="icon-button icon-button-subtle" type="button" aria-label="Volume">
+          🔊
+        </button>
+        <input id="player-volume" type="range" min="0" max="100" value="65" />
+        <button class="icon-button icon-button-subtle" type="button" aria-label="File d'attente">
+          ☰
+        </button>
+        <button id="player-like" class="icon-button icon-button-subtle" type="button" aria-label="Ajouter aux favoris">
+          ♡
+        </button>
+      </div>
+
+      <audio id="audio-element" preload="metadata"></audio>
+    </section>
+
+    <div id="premium-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="premium-modal-title">
+      <div class="modal-card">
+        <button id="close-modal" class="modal-close" type="button" aria-label="Fermer">
+          ×
+        </button>
+        <span class="eyebrow">Accès Premium requis</span>
+        <h2 id="premium-modal-title">Téléchargement réservé aux abonnés</h2>
+        <p>
+          L'écoute reste gratuite pour tous. Passez à Premium pour télécharger
+          vos morceaux favoris en illimité.
+        </p>
+        <div class="modal-prices">
+          <div>
+            <strong>8 000 FCFA</strong>
+            <span>abonnement mensuel</span>
+          </div>
+          <div>
+            <strong>5 000 FCFA / mois</strong>
+            <span>avec engagement 12 mois</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a class="button button-primary" href="#/premium">Voir les offres</a>
+          <a class="button button-ghost" href="#/auth">Créer mon compte</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" aria-live="assertive"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
